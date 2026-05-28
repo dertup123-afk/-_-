@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тест по безопасности работ на высоте</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            padding: 40px;
+        }
+
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .question {
+            background: #f8f9fa;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+
+        .question-number {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            margin-right: 10px;
+            font-weight: bold;
+        }
+
+        .question-text {
+            font-size: 18px;
+            color: #333;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .options {
+            margin-left: 40px;
+        }
+
+        .option {
+            margin-bottom: 12px;
+            padding: 12px;
+            background: white;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .option:hover {
+            background: #f0f0f0;
+            border-color: #667eea;
+        }
+
+        .option input[type="radio"],
+        .option input[type="checkbox"] {
+            margin-right: 10px;
+            cursor: pointer;
+        }
+
+        .option label {
+            cursor: pointer;
+            margin: 0;
+            font-weight: normal;
+        }
+
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s;
+            margin-top: 30px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .results {
+            display: none;
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 10px;
+            margin-top: 30px;
+        }
+
+        .results.show {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .score {
+            text-align: center;
+            font-size: 32px;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 20px;
+        }
+
+        .result-details {
+            margin-top: 20px;
+        }
+
+        .correct {
+            color: #28a745;
+            font-weight: bold;
+        }
+
+        .incorrect {
+            color: #dc3545;
+            font-weight: bold;
+        }
+
+        .answer-review {
+            background: white;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            border-left: 4px solid #28a745;
+        }
+
+        .answer-review.wrong {
+            border-left-color: #dc3545;
+        }
+
+        .saved-results {
+            margin-top: 30px;
+            padding: 20px;
+            background: #e7f3ff;
+            border-radius: 8px;
+        }
+
+        .saved-results h3 {
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .result-item {
+            background: white;
+            padding: 10px;
+            margin-bottom: 8px;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+        .info-box {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+        }
+
+        @media print {
+            body { background: white; }
+            .btn, .info-box { display: none; }
+            .container { box-shadow: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📋 Тест по безопасности работ на высоте</h1>
+        <p class="subtitle">Проверка знаний требований охраны труда</p>
+
+        <div class="info-box">
+            <strong>📝 Инструкция:</strong> Заполните ваши данные и выберите правильные варианты ответов. 
+            В вопросе 3 нужно выбрать ДВА правильных ответа.
+        </div>
+
+        <form id="testForm">
+            <div class="form-group">
+                <label for="fio">ФИО *</label>
+                <input type="text" id="fio" name="fio" required placeholder="Введите ваши фамилию имя отчество">
+            </div>
+
+            <div class="form-group">
+                <label for="department">Наименование подразделения *</label>
+                <input type="text" id="department" name="department" required placeholder="Например: Отдел охраны труда">
+            </div>
+
+            <!-- Вопрос 1 -->
+            <div class="question">
+                <div class="question-text">
+                    <span class="question-number">1</span>
+                    К работам на высоте относятся работы:
+                </div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q1" id="q1a" value="a" required>
+                        <label for="q1a">а) при выполнении которых работник находится на расстоянии менее 2 м от неогражденных перепадов по высоте 1,8 м и более</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q1" id="q1b" value="b">
+                        <label for="q1b">б) выполняемые на высоте более 5 м от поверхности земли, перекрытия или рабочего настила</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Вопрос 2 -->
+            <div class="question">
+                <div class="question-text">
+                    <span class="question-number">2</span>
+                    Каски, подвергшиеся ударам, а также имеющие повреждения корпуса или внутренней оснастки:
+                </div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q2" id="q2a" value="a" required>
+                        <label for="q2a">а) должны быть немедленно заменены</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q2" id="q2b" value="b">
+                        <label for="q2b">б) должны быть отремонтированы</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q2" id="q2c" value="c">
+                        <label for="q2c">в) могут использоваться для работы</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Вопрос 3 -->
+            <div class="question">
+                <div class="question-text">
+                    <span class="question-number">3</span>
+                    Основными опасными производственными факторами при работе на высоте являются (выберите ДВА варианта ответа):
+                </div>
+                <div class="options">
+                    <div class="option">
+                        <input type="checkbox" name="q3" id="q3a" value="a">
+                        <label for="q3a">а) расположение рабочего места на значительной высоте относительно поверхности земли (пола)</label>
+                    </div>
+                    <div class="option">
+                        <input type="checkbox" name="q3" id="q3b" value="b">
+                        <label for="q3b">б) падение предметов на работника</label>
+                    </div>
+                    <div class="option">
+                        <input type="checkbox" name="q3" id="q3c" value="c">
+                        <label for="q3c">в) несоответствующие погодные условия</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Вопрос 4 -->
+            <div class="question">
+                <div class="question-text">
+                    <span class="question-number">4</span>
+                    При какой скорости ветра запрещено выполнять работы на высоте:
+                </div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q4" id="q4a" value="a" required>
+                        <label for="q4a">а) более 5 м/с</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q4" id="q4b" value="b">
+                        <label for="q4b">б) более 15 м/с</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q4" id="q4c" value="c">
+                        <label for="q4c">в) более 7 м/с</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Вопрос 5 -->
+            <div class="question">
+                <div class="question-text">
+                    <span class="question-number">5</span>
+                    Как называются системы обеспечения безопасности работ на высоте, которые предназначены для безопасной остановки падения и уменьшения тяжести последствий остановки падения?
+                </div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q5" id="q5a" value="a" required>
+                        <label for="q5a">а) Системы удерживания</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q5" id="q5b" value="b">
+                        <label for="q5b">б) Системы спасения и эвакуации</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q5" id="q5c" value="c">
+                        <label for="q5c">в) Страховочные системы</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Вопрос 6 -->
+            <div class="question">
+                <div class="question-text">
+                    <span class="question-number">6</span>
+                    Какими средствами индивидуальной защиты должны быть обеспечены работники для защиты головы от травм, вызванных падающими предметами или ударами о предметы и конструкции, для защиты верхней части головы от поражения переменным электрическим током напряжением до 440 В при работе на высоте?
+                </div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q6" id="q6a" value="a" required>
+                        <label for="q6a">а) Перчатками</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q6" id="q6b" value="b">
+                        <label for="q6b">б) Касками</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q6" id="q6c" value="c">
+                        <label for="q6c">в) Защитными экранами</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q6" id="q6d" value="d">
+                        <label for="q6d">г) Очками</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Вопрос 7 -->
+            <div class="question">
+                <div class="question-text">
+                    <span class="question-number">7</span>
+                    Каким средством индивидуальной защиты должны быть обеспечены работники для защиты от пыли, летящих частиц, яркого света или излучения при работе на высоте?
+                </div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q7" id="q7a" value="a" required>
+                        <label for="q7a">а) Специальными головными уборами</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q7" id="q7b" value="b">
+                        <label for="q7b">б) Касками</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q7" id="q7c" value="c">
+                        <label for="q7c">в) Очками защитными, щитками, защитными экранами</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q7" id="q7d" value="d">
+                        <label for="q7d">г) Защитными перчатками или рукавицами</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Вопрос 8 -->
+            <div class="question">
+                <div class="question-text">
+                    <span class="question-number">8</span>
+                    В какой период производства работ следует устанавливать и закреплять лестницы и площадки на монтируемые конструкции при работе на высоте?
+                </div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q8" id="q8a" value="a" required>
+                        <label for="q8a">а) Во время их подъема</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q8" id="q8b" value="b">
+                        <label for="q8b">б) После их подъема</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q8" id="q8c" value="c">
+                        <label for="q8c">в) До их подъема</label>
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit" class="btn">✅ Завершить тест и показать результаты</button>
+        </form>
+
+        <div id="results" class="results">
+            <div class="score" id="score"></div>
+            <div class="result-details" id="resultDetails"></div>
+        </div>
+
+        <div class="saved-results" id="savedResults">
+            <h3>📊 Сохраненные результаты тестирования:</h3>
+            <div id="resultsList"></div>
+        </div>
+    </div>
+
+    <script>
+        // Правильные ответы
+        const correctAnswers = {
+            q1: 'a',
+            q2: 'a',
+            q3: ['a', 'b'],
+            q4: 'b',
+            q5: 'c',
+            q6: 'b',
+            q7: 'c',
+            q8: 'c'
+        };
+
+        // Загрузка сохраненных результатов при загрузке страницы
+        window.onload = function() {
+            loadSavedResults();
+        };
+
+        document.getElementById('testForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const fio = document.getElementById('fio').value;
+            const department = document.getElementById('department').value;
+            
+            // Сбор ответов
+            const userAnswers = {
+                q1: document.querySelector('input[name="q1"]:checked')?.value,
+                q2: document.querySelector('input[name="q2"]:checked')?.value,
+                q3: Array.from(document.querySelectorAll('input[name="q3"]:checked')).map(cb => cb.value),
+                q4: document.querySelector('input[name="q4"]:checked')?.value,
+                q5: document.querySelector('input[name="q5"]:checked')?.value,
+                q6: document.querySelector('input[name="q6"]:checked')?.value,
+                q7: document.querySelector('input[name="q7"]:checked')?.value,
+                q8: document.querySelector('input[name="q8"]:checked')?.value
+            };
+
+            // Подсчет результатов
+            let correct = 0;
+            let total = 8;
+            let details = '';
+
+            // Вопрос 1
+            const q1Correct = userAnswers.q1 === correctAnswers.q1;
+            if (q1Correct) correct++;
+            details += createReviewBlock(1, q1Correct, userAnswers.q1, correctAnswers.q1, 
+                'К работам на высоте относятся работы');
+
+            // Вопрос 2
+            const q2Correct = userAnswers.q2 === correctAnswers.q2;
+            if (q2Correct) correct++;
+            details += createReviewBlock(2, q2Correct, userAnswers.q2, correctAnswers.q2,
+                'Каски, подвергшиеся ударам');
+
+            // Вопрос 3 (множественный выбор)
+            const q3Correct = JSON.stringify(userAnswers.q3.sort()) === JSON.stringify(correctAnswers.q3.sort());
+            if (q3Correct) correct++;
+            details += createReviewBlock(3, q3Correct, 
+                userAnswers.q3.join(', ') || 'не выбрано', 
+                correctAnswers.q3.join(', '),
+                'Основные опасные производственные факторы');
+
+            // Вопрос 4
+            const q4Correct = userAnswers.q4 === correctAnswers.q4;
+            if (q4Correct) correct++;
+            details += createReviewBlock(4, q4Correct, userAnswers.q4, correctAnswers.q4,
+                'При какой скорости ветра запрещено выполнять работы');
+
+            // Вопрос 5
+            const q5Correct = userAnswers.q5 === correctAnswers.q5;
+            if (q5Correct) correct++;
+            details += createReviewBlock(5, q5Correct, userAnswers.q5, correctAnswers.q5,
+                'Системы обеспечения безопасности');
+
+            // Вопрос 6
+            const q6Correct = userAnswers.q6 === correctAnswers.q6;
+            if (q6Correct) correct++;
+            details += createReviewBlock(6, q6Correct, userAnswers.q6, correctAnswers.q6,
+                'СИЗ для защиты головы');
+
+            // Вопрос 7
+            const q7Correct = userAnswers.q7 === correctAnswers.q7;
+            if (q7Correct) correct++;
+            details += createReviewBlock(7, q7Correct, userAnswers.q7, correctAnswers.q7,
+                'СИЗ для защиты от пыли и излучения');
+
+            // Вопрос 8
+            const q8Correct = userAnswers.q8 === correctAnswers.q8;
+            if (q8Correct) correct++;
+            details += createReviewBlock(8, q8Correct, userAnswers.q8, correctAnswers.q8,
+                'Когда устанавливать лестницы');
+
+            // Отображение результатов
+            const percentage = Math.round((correct / total) * 100);
+            document.getElementById('score').innerHTML = 
+                `Ваш результат: ${correct} из ${total} (${percentage}%)`;
+            
+            if (percentage >= 80) {
+                document.getElementById('score').style.color = '#28a745';
+            } else if (percentage >= 60) {
+                document.getElementById('score').style.color = '#ffc107';
+            } else {
+                document.getElementById('score').style.color = '#dc3545';
+            }
+
+            document.getElementById('resultDetails').innerHTML = details;
+            document.getElementById('results').classList.add('show');
+
+            // Сохранение результата
+            saveResult(fio, department, correct, total, percentage);
+
+            // Прокрутка к результатам
+            document.getElementById('results').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        function createReviewBlock(num, isCorrect, userAnswer, correctAnswer, question) {
+            const statusClass = isCorrect ? 'correct' : 'wrong';
+            const statusText = isCorrect ? '✓ Правильно' : '✗ Неправильно';
+            const userAnswerText = getUserAnswerText(num, userAnswer);
+            const correctAnswerText = getCorrectAnswerText(num, correctAnswer);
+            
+            return `
+                <div class="answer-review ${isCorrect ? '' : 'wrong'}">
+                    <strong>Вопрос ${num}:</strong> ${question}<br>
+                    <span class="${statusClass}">${statusText}</span><br>
+                    <strong>Ваш ответ:</strong> ${userAnswerText}<br>
+                    ${!isCorrect ? `<strong>Правильный ответ:</strong> ${correctAnswerText}<br>` : ''}
+                </div>
+            `;
+        }
+
+        function getUserAnswerText(qNum, answer) {
+            const answers = {
+                q1: { a: 'а) при выполнении которых работник находится на расстоянии менее 2 м от неогражденных перепадов по высоте 1,8 м и более',
+                      b: 'б) выполняемые на высоте более 5 м от поверхности земли'},
+                q2: { a: 'а) должны быть немедленно заменены',
+                      b: 'б) должны быть отремонтированы',
+                      c: 'в) могут использоваться для работы' },
+                q3: { a: 'а) расположение рабочего места на высоте',
+                      b: 'б) падение предметов на работника',
+                      c: 'в) несоответствующие погодные условия' },
+                q4: { a: 'а) более 5 м/с',
+                      b: 'б) более 15 м/с',
+                      c: 'в) более 7 м/с' },
+                q5: { a: 'а) Системы удерживания',
+                      b: 'б) Системы спасения и эвакуации',
+                      c: 'в) Страховочные системы' },
+                q6: { a: 'а) Перчатками',
+                      b: 'б) Касками',
+                      c: 'в) Защитными экранами',
+                      d: 'г) Очками' },
+                q7: { a: 'а) Специальными головными уборами',
+                      b: 'б) Касками',
+                      c: 'в) Очками защитными, щитками, защитными экранами',
+                      d: 'г) Защитными перчатками' },
+                q8: { a: 'а) Во время их подъема',
+                      b: 'б) После их подъема',
+                      c: 'в) До их подъема' }
+            };
+
+            if (qNum === 3 && Array.isArray(answer)) {
+                return answer.map(a => answers.q3[a]).join('; ') || 'не выбрано';
+            }
+            
+            return answers[qNum]?.[answer] || answer || 'не выбрано';
+        }
+
+        function getCorrectAnswerText(qNum, answer) {
+            const answers = {
+                q1: { a: 'а) при выполнении которых работник находится на расстоянии менее 2 м от неогражденных перепадов по высоте 1,8 м и более' },
+                q2: { a: 'а) должны быть немедленно заменены' },
+                q3: { a: 'а) расположение рабочего места на высоте; б) падение предметов на работника' },
+                q4: { b: 'б) более 15 м/с' },
+                q5: { c: 'в) Страховочные системы' },
+                q6: { b: 'б) Касками' },
+                q7: { c: 'в) Очками защитными, щитками, защитными экранами' },
+                q8: { c: 'в) До их подъема' }
+            };
+            
+            if (qNum === 3) {
+                return 'а) расположение рабочего места на высоте; б) падение предметов на работника';
+            }
+            
+            return answers[qNum]?.[answer] || answer;
+        }
+
+        function saveResult(fio, department, correct, total, percentage) {
+            const result = {
+                fio: fio,
+                department: department,
+                correct: correct,
+                total: total,
+                percentage: percentage,
+                date: new Date().toLocaleString('ru-RU')
+            };
+
+            let results = JSON.parse(localStorage.getItem('testResults') || '[]');
+            results.push(result);
+            localStorage.setItem('testResults', JSON.stringify(results));
+            
+            loadSavedResults();
+        }
+
+        function loadSavedResults() {
+            const results = JSON.parse(localStorage.getItem('testResults') || '[]');
+            const resultsList = document.getElementById('resultsList');
+            
+            if (results.length === 0) {
+                resultsList.innerHTML = '<p>Пока нет сохраненных результатов</p>';
+                return;
+            }
+
+            resultsList.innerHTML = results.map((r, index) => `
+                <div class="result-item">
+                    <strong>${index + 1}. ${r.fio}</strong> (${r.department})<br>
+                    Результат: ${r.correct} из ${r.total} (${r.percentage}%)<br>
+                    <small>Дата: ${r.date}</small>
+                </div>
+            `).join('');
+        }
+    </script>
+</body>
+</html>
